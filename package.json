@@ -1,0 +1,45 @@
+{
+	"name": "ts-app",
+	"version": "1.0.0",
+	"description": "t invest example app",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com//ts-app.git"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "s.radyukov",
+		"email": "sradyukov@gmail.com"
+	},
+	"type": "module",
+	"main": "lib/index.js",
+	"files": [
+		"lib/"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"format": "prettier .",
+		"lint": "eslint . --max-warnings 0",
+		"prepare": "husky",
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"tsc": "tsc"
+	},
+	"lint-staged": {
+		"*": "prettier --ignore-unknown --write"
+	},
+	"devDependencies": {
+		"@eslint/js": "9.39.1",
+		"@types/node": "24.10.1",
+		"eslint": "9.39.1",
+		"husky": "9.1.7",
+		"lint-staged": "16.2.7",
+		"prettier": "3.7.3",
+		"tsdown": "0.16.8",
+		"typescript": "5.9.3",
+		"typescript-eslint": "8.48.1"
+	},
+	"packageManager": "pnpm@10.4.0",
+	"engines": {
+		"node": ">=20.19.0"
+	}
+}
