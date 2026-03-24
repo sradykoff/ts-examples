@@ -11,20 +11,21 @@
 ## Usage
 
 ```shell
-npm i ts-app
+npm run build
+node ./lib/index.js
 ```
 
 ```ts
-import { greet } from "ts-app";
+const token = process.env["T_INVEST_TOKEN"] as string;
+const client = new NodeApiClient({
+	token,
+	metadata: { "x-app-name": "ti-ts-myapp" },
+});
 
-greet("Hello, world! 💖");
+async function allInstruments() {
+	const shares = await client.instruments.shares({});
+	const bonds = await client.instruments.bonds({});
+	const etfs = await client.instruments.etfs({});
+	return { shares, bonds, etfs };
+}
 ```
-
-## Development
-
-See [`.github/CONTRIBUTING.md`](./.github/CONTRIBUTING.md), then [`.github/DEVELOPMENT.md`](./.github/DEVELOPMENT.md).
-Thanks! 💖
-
-<!-- You can remove this notice if you don't want it 🙂 no worries! -->
-
-> 💝 This package was templated with [`create-typescript-app`](https://github.com/JoshuaKGoldberg/create-typescript-app) using the [Bingo framework](https://create.bingo).
