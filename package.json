@@ -41,5 +41,9 @@
 	"packageManager": "pnpm@10.4.0",
 	"engines": {
 		"node": ">=20.19.0"
+	},
+	"dependencies": {
+		"@bufbuild/protobuf": "^2.11.0",
+		"@ttech-pub/grpc-node-client": "^1.44.5"
 	}
 }
